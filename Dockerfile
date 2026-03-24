@@ -1,8 +1,8 @@
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 
 RUN set -eux; \
-dnf -y install unzip jq yum-utils shadow-utils tar gzip && \
-dnf clean all
+  dnf -y install unzip jq yum-utils shadow-utils tar gzip awscli && \
+  dnf clean all
 
 ARG TERRAFORM_VERSION=1.14.7
 RUN curl -fsSL -o /tmp/terraform.zip \
