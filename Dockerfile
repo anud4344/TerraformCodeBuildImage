@@ -1,7 +1,7 @@
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 
 RUN set -eux; \
-  dnf -y install unzip jq yum-utils shadow-utils tar gzip awscli && \
+  dnf -y install unzip jq yum-utils shadow-utils tar gzip awscli findutils && \
   dnf clean all
 
 ARG TERRAFORM_VERSION=1.14.7
